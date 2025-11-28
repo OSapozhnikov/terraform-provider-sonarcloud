@@ -18,6 +18,7 @@ type provider struct {
 	configured   bool
 	client       *sonarcloud.Client
 	organization string
+	token        string
 }
 
 func (p *provider) GetSchema(_ context.Context) (tfsdk.Schema, diag.Diagnostics) {
@@ -80,6 +81,7 @@ func (p *provider) Configure(ctx context.Context, req tfsdk.ConfigureProviderReq
 	c := sonarcloud.NewClient(organization, token, nil)
 	p.client = c
 	p.organization = organization
+	p.token = token
 	p.configured = true
 }
 
@@ -87,10 +89,11 @@ func (p *provider) GetResources(_ context.Context) (map[string]tfsdk.ResourceTyp
 	return map[string]tfsdk.ResourceType{
 		"sonarcloud_user_group":             resourceUserGroupType{},
 		"sonarcloud_user_group_member":      resourceUserGroupMemberType{},
-		"sonarcloud_project":                resourceProjectType{},
-		"sonarcloud_project_link":           resourceProjectLinkType{},
-		"sonarcloud_project_main_branch":    resourceProjectMainBranchType{},
-		"sonarcloud_user_token":             resourceUserTokenType{},
+		"sonarcloud_project":                  resourceProjectType{},
+		"sonarcloud_project_link":             resourceProjectLinkType{},
+		"sonarcloud_project_main_branch":      resourceProjectMainBranchType{},
+		"sonarcloud_project_branches_pattern": resourceProjectBranchesPatternType{},
+		"sonarcloud_user_token":               resourceUserTokenType{},
 		"sonarcloud_quality_gate":           resourceQualityGateType{},
 		"sonarcloud_quality_gate_selection": resourceQualityGateSelectionType{},
 		"sonarcloud_user_permissions":       resourceUserPermissionsType{},

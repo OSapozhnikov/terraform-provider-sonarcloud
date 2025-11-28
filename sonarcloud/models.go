@@ -57,6 +57,12 @@ type ProjectMainBranch struct {
 	ProjectKey types.String `tfsdk:"project_key"`
 }
 
+type ProjectBranchesPattern struct {
+	ID         types.String `tfsdk:"id"`
+	ProjectKey types.String `tfsdk:"project_key"`
+	Pattern    types.String `tfsdk:"pattern"`
+}
+
 type Condition struct {
 	Error  types.String  `tfsdk:"error"`
 	ID     types.Float64 `tfsdk:"id"`
