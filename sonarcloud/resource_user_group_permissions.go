@@ -50,7 +50,7 @@ func (r resourceUserGroupPermissionsType) GetSchema(_ context.Context) (tfsdk.Sc
 				Required: true,
 				Description: "List of permissions to grant." +
 					" Available global permissions: [`admin`, `profileadmin`, `gateadmin`, `scan`, `provisioning`]." +
-					" Available project permissions: ['admin`, `scan`, `codeviewer`, `issueadmin`, `securityhotspotadmin`, `user`].",
+					" Available project permissions: ['admin`, `scan`, `codeviewer`, `issueadmin`, `securityhotspotadmin`, `architectureadmin`, `user`].",
 				Validators: []tfsdk.AttributeValidator{
 					allowedSetOptions(
 						// Global permissions
@@ -61,6 +61,7 @@ func (r resourceUserGroupPermissionsType) GetSchema(_ context.Context) (tfsdk.Sc
 						"provisioning",
 						// Project permissions
 						// Note: admin and scan are project permissions as well
+						"architectureadmin",
 						"codeviewer",
 						"issueadmin",
 						"securityhotspotadmin",
